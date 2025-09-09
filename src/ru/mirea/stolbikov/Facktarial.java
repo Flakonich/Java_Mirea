@@ -3,11 +3,7 @@ package ru.mirea.stolbikov;
 public class Facktarial {
     private int number;
 
-    public  Facktarial(int number){
-        setNumber(number);
-    }
-
-    public void setNumber(int number){
+    public Facktarial(int number){
         if (number <0){
             System.out.println("Число не может быть отрицательным");
             this.number = -1;
