@@ -7,5 +7,6 @@ public class Main {
         Scanner scanner = new Scanner(System.in);
         Facktarial number = new Facktarial(scanner.nextInt());
         System.out.println("Фактариал равен " + number.calculate());
+        System.out.println("");
     }
 }
