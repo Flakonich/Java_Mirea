@@ -2,70 +2,35 @@ package ru.mirea.stolbikov;
 
 public class Main {
     public static void main(String[] args) {
-        System.out.println("=== Тестирование фигур ===");
+        System.out.println("=== Задание 1: Времена года ===");
+        Season favSeason = Season.SUMMER;
+        System.out.println("Любимое время года: " + favSeason);
+        System.out.println("Средняя температура: " + favSeason.getAvgTemp() + "°C");
+        System.out.println("Описание: " + favSeason.getDescription());
+        Season.printSeason(favSeason);
 
-        Shape s1 = new Circle(5.5, "RED", false);
-        System.out.println(s1);
-        System.out.println("Area: " + s1.getArea());
-        System.out.println("Perimeter: " + s1.getPerimeter());
-        System.out.println("Color: " + s1.getColor());
-        System.out.println("Filled: " + s1.isFilled());
+        System.out.println("\nВсе времена года:");
+        for (Season season : Season.values()) {
+            System.out.println(season + ": средняя температура " + season.getAvgTemp() + "°C, " + season.getDescription());
+        }
 
-        Circle c1 = (Circle)s1;
-        System.out.println(c1);
-        System.out.println("Area: " + c1.getArea());
-        System.out.println("Perimeter: " + c1.getPerimeter());
-        System.out.println("Color: " + c1.getColor());
-        System.out.println("Filled: " + c1.isFilled());
-        System.out.println("Radius: " + c1.getRadius());
+        System.out.println("\n=== Задание 2: Ателье ===");
+        Clothes[] clothes = {
+                new TShirt(Size.M, 1500, "красный"),
+                new Pants(Size.L, 3000, "синий"),
+                new Skirt(Size.S, 2500, "черный"),
+                new Tie(Size.XS, 800, "зеленый")
+        };
 
-        Shape s3 = new Rectangle(1.0, 2.0, "RED", false);
-        System.out.println(s3);
-        System.out.println("Area: " + s3.getArea());
-        System.out.println("Perimeter: " + s3.getPerimeter());
-        System.out.println("Color: " + s3.getColor());
+        Atelier atelier = new Atelier();
+        atelier.dressWomen(clothes);
+        atelier.dressMan(clothes);
 
-        Rectangle r1 = (Rectangle)s3;
-        System.out.println(r1);
-        System.out.println("Area: " + r1.getArea());
-        System.out.println("Color: " + r1.getColor());
-        System.out.println("Length: " + r1.getLength());
-
-        Shape s4 = new Square(6.6);
-        System.out.println(s4);
-        System.out.println("Area: " + s4.getArea());
-        System.out.println("Color: " + s4.getColor());
-
-        Rectangle r2 = (Rectangle)s4;
-        System.out.println(r2);
-        System.out.println("Area: " + r2.getArea());
-        System.out.println("Color: " + r2.getColor());
-
-        Square sq1 = (Square)r2;
-        System.out.println(sq1);
-        System.out.println("Area: " + sq1.getArea());
-        System.out.println("Color: " + sq1.getColor());
-        System.out.println("Side: " + sq1.getSide());
-        System.out.println("Length: " + sq1.getLength());
-
-        System.out.println("\n=== Тестирование движущихся объектов ===");
-
-        MovablePoint point = new MovablePoint(0, 0, 1, 1);
-        System.out.println("Point: " + point);
-        point.moveUp();
-        point.moveRight();
-        System.out.println("After moving up and right: " + point);
-
-        MovableCircle circle = new MovableCircle(0, 0, 2, 2, 5);
-        System.out.println("Circle: " + circle);
-        circle.moveDown();
-        circle.moveLeft();
-        System.out.println("After moving down and left: " + circle);
-
-        MovableRectangle rect = new MovableRectangle(0, 0, 10, 5, 3, 3);
-        System.out.println("Rectangle: " + rect);
-        rect.moveRight();
-        rect.moveUp();
-        System.out.println("After moving right and up: " + rect);
+        System.out.println("\n=== Задание 4: Компьютер ===");
+        Processor proc = new Processor("Intel i7", 3.4);
+        Memory mem = new Memory(16, "DDR4");
+        Monitor monitor = new Monitor(27.0, "2560x1440");
+        Computer comp = new Computer("Dell", proc, mem, monitor);
+        System.out.println(comp);
     }
 }
