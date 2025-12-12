@@ -1,30 +1,71 @@
 package ru.mirea.stolbikov;
+
 public class Main {
     public static void main(String[] args) {
-        System.out.println("=== Практическая работа 2 ===");
-        System.out.println("Реализация класса Author по UML-диаграмме\n");
+        System.out.println("=== Тестирование фигур ===");
 
-        Author author1 = new Author("Tan Ah Teck", "ahTeck@somewhere.com", 'M');
-        System.out.println("Автор 1 создан:");
-        System.out.println(author1);
+        Shape s1 = new Circle(5.5, "RED", false);
+        System.out.println(s1);
+        System.out.println("Area: " + s1.getArea());
+        System.out.println("Perimeter: " + s1.getPerimeter());
+        System.out.println("Color: " + s1.getColor());
+        System.out.println("Filled: " + s1.isFilled());
 
-        System.out.println("\nТестируем методы:");
-        System.out.println("Имя: " + author1.getName());
-        System.out.println("Email: " + author1.getEmail());
-        System.out.println("Пол: " + author1.getGender());
+        Circle c1 = (Circle)s1;
+        System.out.println(c1);
+        System.out.println("Area: " + c1.getArea());
+        System.out.println("Perimeter: " + c1.getPerimeter());
+        System.out.println("Color: " + c1.getColor());
+        System.out.println("Filled: " + c1.isFilled());
+        System.out.println("Radius: " + c1.getRadius());
 
-        author1.setEmail("newEmail@example.com");
-        System.out.println("\nПосле изменения email:");
-        System.out.println(author1);
+        Shape s3 = new Rectangle(1.0, 2.0, "RED", false);
+        System.out.println(s3);
+        System.out.println("Area: " + s3.getArea());
+        System.out.println("Perimeter: " + s3.getPerimeter());
+        System.out.println("Color: " + s3.getColor());
 
+        Rectangle r1 = (Rectangle)s3;
+        System.out.println(r1);
+        System.out.println("Area: " + r1.getArea());
+        System.out.println("Color: " + r1.getColor());
+        System.out.println("Length: " + r1.getLength());
 
-        Author author2 = new Author("Sue Grant", "sueGrant@somewhere.com", 'F');
-        System.out.println("\nАвтор 2 создан:");
-        System.out.println(author2);
+        Shape s4 = new Square(6.6);
+        System.out.println(s4);
+        System.out.println("Area: " + s4.getArea());
+        System.out.println("Color: " + s4.getColor());
 
+        Rectangle r2 = (Rectangle)s4;
+        System.out.println(r2);
+        System.out.println("Area: " + r2.getArea());
+        System.out.println("Color: " + r2.getColor());
 
-        Author author3 = new Author("Unknown Writer", "writer@mail.com", 'U');
-        System.out.println("\nАвтор 3 создан:");
-        System.out.println(author3);
+        Square sq1 = (Square)r2;
+        System.out.println(sq1);
+        System.out.println("Area: " + sq1.getArea());
+        System.out.println("Color: " + sq1.getColor());
+        System.out.println("Side: " + sq1.getSide());
+        System.out.println("Length: " + sq1.getLength());
+
+        System.out.println("\n=== Тестирование движущихся объектов ===");
+
+        MovablePoint point = new MovablePoint(0, 0, 1, 1);
+        System.out.println("Point: " + point);
+        point.moveUp();
+        point.moveRight();
+        System.out.println("After moving up and right: " + point);
+
+        MovableCircle circle = new MovableCircle(0, 0, 2, 2, 5);
+        System.out.println("Circle: " + circle);
+        circle.moveDown();
+        circle.moveLeft();
+        System.out.println("After moving down and left: " + circle);
+
+        MovableRectangle rect = new MovableRectangle(0, 0, 10, 5, 3, 3);
+        System.out.println("Rectangle: " + rect);
+        rect.moveRight();
+        rect.moveUp();
+        System.out.println("After moving right and up: " + rect);
     }
 }
