@@ -1,25 +1,30 @@
 package ru.mirea.stolbikov;
-
 public class Main {
     public static void main(String[] args) {
-        System.out.println("ПРАКТИЧЕСКАЯ РАБОТА ПО JAVA");
-        System.out.println("============================\n");
+        System.out.println("=== Практическая работа 2 ===");
+        System.out.println("Реализация класса Author по UML-диаграмме\n");
 
-        System.out.println(">>> ВЫПОЛНЕНИЕ ЗАДАНИЯ 1:");
-        Assignment1.execute();
+        Author author1 = new Author("Tan Ah Teck", "ahTeck@somewhere.com", 'M');
+        System.out.println("Автор 1 создан:");
+        System.out.println(author1);
 
-        System.out.println("\n>>> ВЫПОЛНЕНИЕ ЗАДАНИЯ 2:");
-        Assignment2.execute();
+        System.out.println("\nТестируем методы:");
+        System.out.println("Имя: " + author1.getName());
+        System.out.println("Email: " + author1.getEmail());
+        System.out.println("Пол: " + author1.getGender());
 
-        System.out.println("\n>>> ВЫПОЛНЕНИЕ ЗАДАНИЯ 3:");
-        Assignment3.execute();
+        author1.setEmail("newEmail@example.com");
+        System.out.println("\nПосле изменения email:");
+        System.out.println(author1);
 
-        System.out.println("\n>>> ВЫПОЛНЕНИЕ ЗАДАНИЯ 4:");
-        Assignment4.execute();
 
-        System.out.println("\n>>> ВЫПОЛНЕНИЕ ЗАДАНИЯ 5:");
-        Assignment5.execute();
+        Author author2 = new Author("Sue Grant", "sueGrant@somewhere.com", 'F');
+        System.out.println("\nАвтор 2 создан:");
+        System.out.println(author2);
 
-        System.out.println("\nВсе задания выполнены!");
+
+        Author author3 = new Author("Unknown Writer", "writer@mail.com", 'U');
+        System.out.println("\nАвтор 3 создан:");
+        System.out.println(author3);
     }
 }
