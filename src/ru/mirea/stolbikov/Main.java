@@ -2,56 +2,27 @@ package ru.mirea.stolbikov;
 
 public class Main {
     public static void main(String[] args) {
-        System.out.println("=== 1-2. MovablePoint, MovableCircle, MovableRectangle ===");
-        MovablePoint point = new MovablePoint(0, 0, 2, 3);
-        System.out.println(point);
-        point.moveRight();
-        point.moveUp();
-        System.out.println("После движения: " + point);
+        MathCalculable calc = new MathFunc();
 
-        MovableCircle circle = new MovableCircle(10, 20, 1, 1, 5);
-        System.out.println(circle);
-        circle.moveLeft();
-        circle.moveDown();
-        System.out.println("После движения: " + circle);
+        System.out.println("=== Математические операции ===");
+        System.out.println("Число PI: " + MathCalculable.PI);
 
-        MovableRectangle rect = new MovableRectangle(0, 0, 5, 3, 2, 2);
-        System.out.println(rect);
-        rect.moveRight();
-        rect.moveUp();
-        System.out.println("После движения: " + rect);
+        double num = -15.5;
+        System.out.println("Абсолютное значение " + num + " = " + calc.abs(num));
 
-        System.out.println("\n=== 3. Nameable ===");
-        Nameable[] nameables = {
-                new Planet("Земля"),
-                new Car("Toyota"),
-                new Animal("Кот")
-        };
-        for (Nameable n : nameables) {
-            System.out.println(n.getName());
-        }
+        double base = 5;
+        double exponent = 3;
+        System.out.println(base + " в степени " + exponent + " = " + calc.power(base, exponent));
 
-        System.out.println("\n=== 4. Priceable ===");
-        Priceable[] priceables = {
-                new Product("Ноутбук", 50000),
-                new Service("Ремонт", 3000)
-        };
-        for (Priceable p : priceables) {
-            System.out.println(p + " Цена: " + p.getPrice());
-        }
+        MathFunc math = new MathFunc();
+        double radius = 7.5;
+        System.out.println("Длина окружности с радиусом " + radius + " = " + math.circleLength(radius));
+        System.out.println("Площадь круга с радиусом " + radius + " = " + math.circleArea(radius));
 
-        System.out.println("\n=== 6-9. Printable ===");
-        Printable[] printables = {
-                new Book("Война и мир"),
-                new Shop("Книжный магазин"),
-                new Book("Преступление и наказание")
-        };
-        for (Printable p : printables) {
-            p.print();
-        }
-
-        System.out.println("\n=== 11. Convertable ===");
-        Convertable converter = new TemperatureConverter(25);
-        converter.convert();
+        System.out.println("\n=== Дополнительные расчеты ===");
+        System.out.println("2^10 = " + calc.power(2, 10));
+        System.out.println("abs(-100) = " + calc.abs(-100));
+        System.out.println("Длина окружности радиусом 1 = " + math.circleLength(1));
+        System.out.println("Площадь круга радиусом 2 = " + math.circleArea(2));
     }
 }
