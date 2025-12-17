@@ -1,4 +1,4 @@
 package ru.mirea.stolbikov;
 
-public class Task2 {
+public class ThrowsDemo2 {
 }
